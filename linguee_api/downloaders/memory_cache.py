@@ -15,4 +15,4 @@ class MemoryCache(IDownloader):
         self.download = alru_cache(maxsize=maxsize)(self.download)  # type: ignore
 
     async def download(self, url: str) -> str:
-        return await self.upstream.download(url)
+        pass

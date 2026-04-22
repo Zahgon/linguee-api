@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     @property
     def cache_database(self) -> pathlib.Path:
         """Cache database."""
-        return self.cache_directory / "cache.sqlite3"
+        pass
 
     class Config:
         env_file = (PROJECT_ROOT / ".env").as_posix()

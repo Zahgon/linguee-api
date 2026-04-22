@@ -38,61 +38,31 @@ class XExtractParser(IParser):
         self, page_html: str, follow_corrections: FollowCorrections
     ) -> SearchResultOrError:
         # find correction, if asked. We'll use it on not found or empty response.
-        correction = None
-
-        if follow_corrections in (
-            FollowCorrections.ALWAYS,
-            FollowCorrections.ON_EMPTY_TRANSLATIONS,
-        ):
-            correction = self.find_correction(page_html)
-
-        # check if the page is correction
-        if correction and follow_corrections == FollowCorrections.ALWAYS:
-            return Correction(correction=correction)
-
-        # check if the page is a not found
-        if self.is_not_found(page_html):
-            if correction:
-                return Correction(correction=correction)
-            return NotFound()
-
-        # assume it's a valid result
-        result = self.parse_search_result_to_page(page_html)
-
-        # Process ON_EMTPY case
-        if correction and not result.lemmas:
-            return Correction(correction=correction)
-
-        return result
+        pass
 
     def is_not_found(self, page_html: str) -> bool:
         """Return True if the page is a NOT FOUND page."""
-        return String(css="h1.noresults").parse(page_html) != []
+        pass
 
     def find_correction(self, page_html: str) -> Optional[str]:
         """Find the correction for a NOT FOUND page."""
-        corrections = String(css="span.corrected").parse(page_html)
-        if corrections:
-            return corrections[0]
-        return None
+        pass
 
     def parse_search_result_to_page(self, page_html: str) -> SearchResult:
-        parsed_result = self.parse_search_result_to_dict(page_html)
-        return SearchResult(**parsed_result)
+        pass
 
     def parse_search_result_to_dict(self, page_html: str) -> dict:
-        return search_result_schema.parse(page_html)
+        pass
 
     def parse_autocompletions(self, page_html: str) -> AutocompletionsOrError:
-        parsed_result = self.parse_autocompletions_to_dict(page_html)
-        return Autocompletions(**parsed_result)
+        pass
 
     def parse_autocompletions_to_dict(self, page_html: str) -> dict:
-        return autocompletions_schema.parse(page_html)
+        pass
 
 
 def is_featured(classname):
-    return "featured" in classname
+    pass
 
 
 def normalize_example(text):
@@ -102,41 +72,19 @@ def normalize_example(text):
     Same as normalize(), but remove the last two words, which are the links to the
     source website.
     """
-    text = normalize(text)
-    text = " ".join(text.split()[:-2])
-    return text
+    pass
 
 
 def parse_audio_links(text: Optional[str]) -> List[Dict[str, str]]:
-    if not text:
-        return []
-
-    chunks = [chunk.strip('");') for chunk in text.split(",")]
-    if not chunks:
-        return []
-
-    ret = []
-    for i in range(1, len(chunks), 2):
-        url_part = chunks[i]
-        lang = chunks[i + 1]
-        url = f"https://www.linguee.com/mp3/{url_part}.mp3"
-        ret.append({"url": url, "lang": lang})
-    return ret
+    pass
 
 
 def parse_usage_frequency(text: Optional[str]) -> Optional[UsageFrequency]:
-    if not text:
-        return None
-    chunks = set(text.strip().split())
-    if "usedveryoften" in chunks:
-        return UsageFrequency.OFTEN
-    if "usedalmostalways" in chunks:
-        return UsageFrequency.ALMOST_ALWAYS
-    return None
+    pass
 
 
 def normalize_lemma_text(children):
-    return " ".join(children["item"])
+    pass
 
 
 lemma_schema = [
@@ -285,11 +233,7 @@ source_url_schema = [
 
 
 def normalize_source_url(content):
-    if content["src_url"]:
-        return content["src_url"]
-    if content["src_url_text"]:
-        return f"http://{content['src_url_text']}"
-    return None
+    pass
 
 
 search_result_schema = Group(

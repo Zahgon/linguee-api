@@ -14,4 +14,4 @@ class MockDownloader(IDownloader):
         self.message = message
 
     async def download(self, url: str) -> str:
-        return self.message
+        pass

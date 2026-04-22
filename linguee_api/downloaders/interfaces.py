@@ -28,8 +28,4 @@ class ICache(IDownloader, abc.ABC):
         ...
 
     async def download(self, url: str) -> str:
-        page = await self.get_from_cache(url)
-        if page is None:
-            page = await self.upstream.download(url)
-            await self.put_to_cache(url, page)
-        return page
+        pass

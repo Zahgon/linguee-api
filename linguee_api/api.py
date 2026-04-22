@@ -40,7 +40,7 @@ client = LingueeClient(page_downloader=page_downloader, page_parser=XExtractPars
 
 @app.get("/", include_in_schema=False)
 def index():
-    return RedirectResponse("/docs")
+    pass
 
 
 @app.get(
@@ -69,17 +69,7 @@ async def translations(
     language. Each of these lemmas is annotated with one or multiple translations
     and optional examples.
     """
-    result = await client.process_search_result(
-        query=query,
-        src=src,
-        dst=dst,
-        guess_direction=guess_direction,
-        follow_corrections=follow_corrections,
-    )
-    if isinstance(result, ParseError):
-        response.status_code = status.HTTP_500_INTERNAL_SERVER_ERROR
-        return result
-    return result.lemmas
+    pass
 
 
 @app.get(
@@ -102,17 +92,7 @@ async def examples(
     ),
 ):
     """Provide translation examples."""
-    result = await client.process_search_result(
-        query=query,
-        src=src,
-        dst=dst,
-        guess_direction=guess_direction,
-        follow_corrections=follow_corrections,
-    )
-    if isinstance(result, ParseError):
-        response.status_code = status.HTTP_500_INTERNAL_SERVER_ERROR
-        return result
-    return result.examples
+    pass
 
 
 @app.get(
@@ -135,17 +115,7 @@ async def external_sources(
     ),
 ):
     """Provide translation examples from external (unverified) sources."""
-    result = await client.process_search_result(
-        query=query,
-        src=src,
-        dst=dst,
-        guess_direction=guess_direction,
-        follow_corrections=follow_corrections,
-    )
-    if isinstance(result, ParseError):
-        response.status_code = status.HTTP_500_INTERNAL_SERVER_ERROR
-        return result
-    return result.external_sources
+    pass
 
 
 @app.get(
@@ -163,12 +133,4 @@ async def autocompletions(
     response: Response,
 ):
     """Provide translation examples from external (unverified) sources."""
-    result = await client.process_autocompletions(
-        query=query,
-        src_lang_code=src,
-        dst_lang_code=dst,
-    )
-    if isinstance(result, ParseError):
-        response.status_code = status.HTTP_500_INTERNAL_SERVER_ERROR
-        return result
-    return result.autocompletions
+    pass

@@ -75,7 +75,7 @@ class SearchResult(BaseModel):
 
         @validator("forms", pre=True, always=True)
         def _validate_forms(cls, v):
-            return remove_round_brackets_and_split_by_commas(v)
+            pass
 
     class Example(BaseModel):
         """One example."""

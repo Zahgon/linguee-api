@@ -40,57 +40,7 @@ class LingueeClient:
         guess_direction: bool,
         follow_corrections: FollowCorrections,
     ) -> Union[SearchResult, ParseError]:
-        logger.info(
-            f"Processing API request: {query=}, {src=}, {dst=}, "
-            f"{guess_direction=}, {follow_corrections=}"
-        )
-        url = get_search_url(
-            query=query,
-            src=src,
-            dst=dst,
-            guess_direction=guess_direction,
-        )
-
-        for i in range(self.max_redirects):
-            try:
-                page_html = await self.page_downloader.download(url)
-            except DownloaderError as error:
-                logger.error(f"Error downloading URL: {error=}, {url=}")
-                return ParseError(message=str(error))
-
-            parse_result = self.page_parser.parse_search_result(
-                page_html, follow_corrections=follow_corrections
-            )
-            if isinstance(parse_result, ParseError):
-                logger.info(f"Parser returned parse error: {parse_result=}")
-                return parse_result
-            elif isinstance(parse_result, Correction):
-                logger.info(f"Parser returned correction: {parse_result=}")
-                url = get_search_url(
-                    query=parse_result.correction,
-                    src=src,
-                    dst=dst,
-                    guess_direction=guess_direction,
-                )
-            elif isinstance(parse_result, SearchResult):
-                logger.info(
-                    f"Parser returned search result: "
-                    f"{parse_result.query=}, "
-                    f"{len(parse_result.lemmas)=}, "
-                    f"{len(parse_result.examples)=}, "
-                    f"{len(parse_result.external_sources)=}"
-                )
-                return parse_result
-            elif isinstance(parse_result, NotFound):
-                logger.info("Parser returned not found")
-                return ParseError(message="Translation not found")
-            else:
-                logger.error(f"Unexpected API result: {parse_result=}")
-                raise RuntimeError(f"Unexpected API result: {parse_result}")
-
-        still_redirecting = f"Still redirecting after {self.max_redirects} redirects"
-        logger.error(still_redirecting)
-        return ParseError(message=still_redirecting)
+        pass
 
     async def process_autocompletions(
         self,
@@ -99,23 +49,7 @@ class LingueeClient:
         src_lang_code: LANGUAGE_CODE,
         dst_lang_code: LANGUAGE_CODE,
     ) -> AutocompletionsOrError:
-        url = get_autocompletions_url(
-            query=query,
-            src=src_lang_code,
-            dst=dst_lang_code,
-        )
-        try:
-            page_html = await self.page_downloader.download(url)
-        except DownloaderError as error:
-            return ParseError(message=str(error))
-
-        parse_result = self.page_parser.parse_autocompletions(page_html)
-        if isinstance(parse_result, ParseError):
-            return parse_result
-        elif isinstance(parse_result, Autocompletions):
-            return parse_result
-
-        raise RuntimeError(f"Unexpected API result: {parse_result}")
+        pass
 
 
 def get_search_url(

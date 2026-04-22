@@ -20,13 +20,7 @@ def concat_values(name: str, *children: BaseNamedParser):
 
 
 def _concat_values_callback(objects: Dict[str, Any]) -> str:
-    ret = []
-    for value in objects.values():
-        if isinstance(value, list):
-            ret.append(" ".join(str(item) for item in value))
-        else:
-            ret.append(str(value))
-    return normalize(" ".join(ret))
+    pass
 
 
 def normalize(text: str) -> str:
